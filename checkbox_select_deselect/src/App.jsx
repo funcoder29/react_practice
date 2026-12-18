@@ -18,8 +18,8 @@ function App() {
   };
   return (
     <>
-      <button onClick={selectAll}>Select All</button>
-      <button onClick={deSelectAll}>Deselect all</button>
+      <button onClick={() => selectAll()}>Select All</button>
+      <button onClick={() => deSelectAll()}>Deselect all</button>
       <p></p>
       <p></p>
       {items.map((item, index) => (
