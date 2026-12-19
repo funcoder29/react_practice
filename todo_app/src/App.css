@@ -1,0 +1,28 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  gap: 8px;
+}
+.container input {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-btn {
+  background: #2563eb;
+  cursor: pointer;
+  border: none;
+}
+
+.add-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
