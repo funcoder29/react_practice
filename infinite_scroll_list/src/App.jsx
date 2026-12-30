@@ -4,6 +4,8 @@ function App() {
   const [items, setItems] = useState([]);
   const [pageNo, setPageNo] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [err, setErr] = useState(null);
+  const sentinalRef = useRef(null);
 
   useEffect(() => {
     const loadData = async () => {
@@ -13,27 +15,32 @@ function App() {
           return res.json();
         })
         .then((arr) => {
-          console.log("res", arr);
+          if (arr.length > 0) {
+            console.log("res", arr);
+            setLoading(false);
+            setItems((items) => [...items, ...arr]);
+            setErr(null);
+            console.log("new items", items);
+          }
+        })
+        .catch((err) => {
+          setErr(err);
+          setItems([]);
           setLoading(false);
-          if (arr.length > 0) setItems((items) => [...items, ...arr]);
-          console.log("new items", items);
         });
     };
     loadData();
   }, [pageNo]);
 
   useEffect(() => {
+    const node = sentinalRef.current;
     const observer = new IntersectionObserver((param) => {
-      if (param[0].isIntersecting && !loading) {
+      if (param[0].isIntersecting && !loading && !err) {
         setPageNo((prev) => prev + 1);
       }
     });
-    const allImages = document.querySelectorAll(".item-post");
-    const lastElement = allImages[allImages.length - 1];
 
-    if (lastElement) {
-      observer.observe(lastElement);
-    }
+    observer.observe(node);
 
     return () => {
       observer.disconnect();
@@ -59,9 +66,12 @@ function App() {
           </div>
         );
       })}
+
       <div style={{ visibility: loading ? "visible" : "hidden" }}>
         Loading...
       </div>
+      <div ref={sentinalRef} aria-hidden={true} style={{ height: "2px" }}></div>
+      {!loading && items.length == 0 && <div>No image found!!</div>}
     </>
   );
 }
